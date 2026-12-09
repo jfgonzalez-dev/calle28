@@ -1,12 +1,103 @@
+@font-face {
+    font-family: "Gabriela";
+    src: url(/fonts/Gabriela-Regular.ttf);
+    font-display: fallback;
+}
+
+@font-face {
+    font-family: "Averia Libre";
+    src: url(/fonts/AveriaLibre-Regular.ttf);
+    font-display: fallback;
+}
+
+@font-face {
+    font-family: "SN Pro";
+    src: url(/fonts/SNPro-Regular.ttf);
+    font-display: fallback;
+}
+
 * {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 11pt;
+    font-family: "SN Pro", sans-serif;
+    font-size: 14pt;
     padding: 0;
     margin: 0;
 }
 
+body {
+    background-color: #c1e9d1;
+}
+
+h1, h2  {
+    font-family: "Gabriela", serif;
+    font-size: 64pt;
+    margin-bottom: 32px;
+}
+
+h3 {
+    font-family: "Averia Libre", sans-serif;
+    font-size: 24pt;
+    margin-bottom: 16px;
+}
+
+main {
+    margin: 0 32px 0;
+}
+
+.publicacion {
+    display: grid;
+    grid-template-areas:    "title      img"
+                            "content    img";
+    grid-template-columns: 80% 20%;
+    grid-template-rows: 20% 80%;
+    margin-bottom: 16px;
+    max-height: 10rem;
+}
+
+    .publicacion > h3 {
+        grid-area: title;
+    }
+
+    .publicacion > p {
+        grid-area: content;
+    }
+
+    .publicacion > img {
+        height: 10rem;
+        width:  15rem;
+        grid-area: img;
+    }
+
+#persona-dia > h2, #expresion-dia > h2 {
+    font-size: 24pt;
+}
+
+#colaboradores {
+    background-image: url(https://www.startpage.com/av/proxy-image?piurl=https%3A%2F%2Ftse4.mm.bing.net%2Fth%2Fid%2FOIP.5URpCx-qXDY-UerBNU5ujwHaHa%3Fr%3D0%26pid%3DApi&sp=1796816412T1ff055f26206a0f1dd225b1b2443d9cfe3b01e967b36c3f584bbdab6a0329358);
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+    #colaboradores > h2 {
+        color: white;
+    }
+
+    #colaboradores.flex-container {
+        display: flex;
+    }
+
+    #colaboradores img {
+        border-radius: 50%;
+    }
+
+.flex-container {
+    padding: 64px;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-around;
+}
+
 header {
     padding: 1rem;
+    background-color: white;
     background-image: url("/images/azulejos-banner.png");
     background-repeat: no-repeat;
     /*background-attachment: fixed;*/
@@ -30,3 +121,7 @@ header {
         header #logo img {
             max-height: 10rem;
         }
+
+footer {
+    background-color: #27ca69;
+}
