@@ -125,3 +125,9 @@ header {
 footer {
     background-color: #27ca69;
 }
+
+#eventos{
+    scrollbar-width: thin;
+    overflow-y: scroll;
+    overflow-x: hidden;
+}

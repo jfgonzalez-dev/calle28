@@ -1,17 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
     <title>Calle 28</title>
 </head>
+
 <body>
     <header>
-        <button type="button" class="burguer"></button>
-        <a href="index.html" id="logo"><img src="static/logo.png" alt="Logotipo Calle 28"></a>
+        <button type="button" class="burguer"><img src="images/burguer.png" alt="Menú Hamburguesa"></button>
+        <a href="index.html" id="logo"><img src="images/logo.png" alt="Logotipo Calle 28"></a>
     </header>
-    <main>
+    <main class="flex-container">
+        <section id="calendario">
+            <!--TODO: Implementar calendario en JS-->
+            <script src="js/script.js"></script>
+            <img src="#" alt="Yo había ponido mi script de calendario aquí">
+        </section>
         <section id="eventos">
             <h1>Publicaciones</h1>
             <section class="publicacion">
@@ -25,10 +32,7 @@
                 <img src="#" alt="Edición impresa de La Sal del Puerto">
             </section>
         </section>
-        <section id="calendario">
-            <!--TODO: Implementar calendario en JS-->
-            <img src="#" alt="Yo había ponido mi script de calendario aquí">
-        </section>
+
     </main>
     <footer>
         <ul>
@@ -48,4 +52,5 @@
         </section>
     </footer>
 </body>
+
 </html>
