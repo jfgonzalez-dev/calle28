@@ -100,7 +100,7 @@ header {
     background-color: white;
     background-image: url("/images/azulejos-banner.png");
     background-repeat: no-repeat;
-    /*background-attachment: fixed;*/
+    background-attachment: fixed;
     background-position: center bottom -5rem;
     background-size: cover;
     max-height: 12rem;
