@@ -23,7 +23,7 @@
     margin: 0;
 }
 
-.subtitle, button {
+.subtitle, .button {
     font-family: "Averia Libre", sans-serif;
     font-size: 24pt;
     margin-bottom: 16px;
@@ -67,7 +67,35 @@ header {
         }
 
 main {
-    margin: 0 32px 0;
+  margin: 64px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  align-items: start;
+  gap: 64px;
+}
+
+.fecha-evento {
+  margin-bottom: 16px;
+}
+
+main div > p:not(.fecha-evento) {
+  text-align: justify;
+}
+
+main img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+@media (max-width: 600px) {
+  main {
+    grid-template-columns: 1fr;
+    margin: 32px;
+    gap: 32px;
+  }
 }
 
 .flex-container {
@@ -121,6 +149,11 @@ main {
     #colaboradores img {
         border-radius: 50%;
     }
+
+.button.back {
+    color: black;
+    text-decoration: none;
+}
 
 footer {
     background-color: #27ca69;
