@@ -130,6 +130,16 @@ footer {
     scrollbar-width: thin;
     overflow-y: scroll;
     overflow-x: hidden;
+
+    max-height: 20rem;
+}
+/* barra de scroll*/
+.section::-webkit-scrollbar {
+    border-radius: 50%;
+}
+.section::-webkit-scrollbar-track {
+  background-color: #e4e4e4;
+  border-radius: 100px;
 }
 
 #calendario {
