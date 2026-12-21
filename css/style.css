@@ -106,6 +106,7 @@ ul {
 }
 
 button {
+    border: 0;
     padding: 0;
     margin: 0;
     background: transparent;
@@ -335,11 +336,12 @@ header {
 
 /* Tarjetas */
 .tarjeta {
+    border: 16px solid transparent;
+    border-image: url("../images/azulejos-aside.png") 60 fill / 16px stretch;
+    padding: 0 var(--espacio-1) var(--espacio-1);
     min-width: 0;
-    padding: var(--espacio-2) var(--espacio-3) var(--espacio-3);
     overflow: hidden;
     overflow-wrap: anywhere;
-    background: url("../images/azulejos-aside.png") center / 100% 100% no-repeat;
     text-align: center;
 }
     .tarjeta > h2 {
