@@ -189,27 +189,31 @@ p {
     align-items: stretch;
 }
 
-.layout-detalle > div {
-    display: flex;
-    flex-direction: column;
-}
+    .layout-detalle > div {
+        display: flex;
+        flex-direction: column;
+    }
 
-.layout-detalle .foto {
-    align-self: start;
-    width: 100%;
-    aspect-ratio: 432 / 464;
-    object-fit: cover;
-}
+    .layout-detalle .foto {
+        align-self: start;
+        width: 100%;
+        aspect-ratio: 432 / 464;
+        object-fit: cover;
+    }
 
-.layout-detalle .fecha-evento {
-    margin-bottom: var(--espacio-2);
-}
+    .layout-detalle .fecha-evento {
+        margin-bottom: var(--espacio-2);
+    }
 
-.layout-detalle .button.back {
-    margin-top: auto;
-    padding-top: var(--espacio-4);
-    align-self: flex-start;
-}
+    .layout-detalle .button.back {
+        margin-top: auto;
+        padding-top: var(--espacio-4);
+        align-self: flex-start;
+    }
+
+    .layout-detalle p + p {
+        margin-top: var(--espacio-2);
+    }
 
 /* COMPONENTES BASE */
 /* Imágenes */
