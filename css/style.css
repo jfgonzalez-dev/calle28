@@ -186,10 +186,16 @@ p {
 /* Detalle de evento */
 .layout-detalle {
     grid-template-columns: minmax(0, 1fr) 432px;
-    align-items: start;
+    align-items: stretch;
+}
+
+.layout-detalle > div {
+    display: flex;
+    flex-direction: column;
 }
 
 .layout-detalle .foto {
+    align-self: start;
     width: 100%;
     aspect-ratio: 432 / 464;
     object-fit: cover;
@@ -200,7 +206,9 @@ p {
 }
 
 .layout-detalle .button.back {
-    margin-top: var(--espacio-4);
+    margin-top: auto;
+    padding-top: var(--espacio-4);
+    align-self: flex-start;
 }
 
 /* COMPONENTES BASE */
