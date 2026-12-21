@@ -158,3 +158,145 @@ main img {
 footer {
     background-color: #27ca69;
 }
+
+#eventos{
+max-height: 384px;
+    margin-inline: calc(32px * -1);
+    padding: 16px 32px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+/* barra de scroll*/
+#eventos::-webkit-scrollbar {
+    width: 8px;
+}
+
+#eventos::-webkit-scrollbar-track {
+    border-radius: 100px;
+    background-color: #ffffff;;
+}
+
+#eventos::-webkit-scrollbar-thumb {
+    border-radius: 100px;
+    background-color: #007a31;
+}
+
+/* Firefox: en navegadores con ::-webkit-scrollbar, scrollbar-width/color
+   anularian los estilos de arriba, por eso solo se aplican aquii */
+@supports not selector(::-webkit-scrollbar) {
+    #eventos {
+        scrollbar-width: thin;
+        scrollbar-color: #007a31 #ffffff;
+    }
+}
+
+
+/*Calendario*/
+
+#calendario {
+    min-width: 0;
+}
+
+.cal-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 16px;
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+
+.cal-card h2 {
+    margin-bottom: 16px;
+    font-family: "Averia Libre", sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    text-align: center;
+}
+
+.cal-grid li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 64px;
+    padding:8px;
+    background-clip: content-box;
+    border-radius: 10px;
+    font-family: "Averia Libre", sans-serif;
+    font-size: 24px;
+}
+
+/* Días de la semana */
+.cal-grid li.cabecera {
+    height: 40px;
+    margin-bottom:8px;
+    border-bottom: 1px solid rgb(0 0 0 / 0.15);
+    border-radius: 0;
+    font-family: "SN Pro", sans-serif;
+    font-size: 14px;
+    color: rgb(0 0 0 / 0.5);
+}
+
+/* Sábado y domingo */
+.cal-grid li.finde {
+    color: #007a31;
+}
+
+/* Días del mes anterior y siguiente */
+.cal-grid li.otro-mes {
+    color: rgb(0 0 0 / 0.35);
+}
+
+/* Día de hoy */
+.cal-grid li.hoy {
+    background-color: rgb(39 202 105 / 0.25);
+}
+
+/* Festivo: resalta al pasar el ratón y muestra su nombre en una tarjeta de azulejo */
+.cal-grid li.festivo:hover {
+    background-color: rgb(39 202 105 / 0.25);
+    color:#007a31;
+    cursor: default;
+}
+
+.cal-grid li.festivo:hover::after {
+    content: attr(data-festivo);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 232px;
+    min-height: 96px;
+    margin-bottom:8px;
+    padding: 24px;
+    overflow-wrap: anywhere;
+    background: url("../images/azulejos-aside.png") center / 100% 100% no-repeat;
+    color: #000000;
+    font-family: "Averia Libre", sans-serif;
+    font-size: 24px;
+    text-align: center;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+/* La tarjeta no se sale del calendario en las columnas de los extremos */
+.cal-grid li:nth-child(7n+1).festivo:hover::after {
+    left: 0;
+    transform: none;
+}
+
+.cal-grid li:nth-child(7n).festivo:hover::after {
+    left: auto;
+    right: 0;
+    transform: none;
+}
+
+
