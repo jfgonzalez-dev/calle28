@@ -181,7 +181,7 @@ p {
     align-items: start;
 }
 
-.layout-eventos > .title { grid-area: titulo;}
+.layout-eventos > .title { grid-area: titulo; margin-bottom: 0;}
 .layout-eventos > #eventos { grid-area: lista; }
 .layout-eventos > #calendario    { grid-area: calendario; }
 
@@ -213,7 +213,7 @@ p {
         align-self: flex-start;
     }
 
-    .layout-detalle p + p {
+    .layout-detalle p:not(.fecha-evento) + p {
         margin-top: var(--espacio-2);
     }
 
@@ -485,13 +485,12 @@ aside {
 }
 
 #sobre-nosotros > .title {
-    
     margin-bottom: 0;
 }
 
 #sobre-nosotros > img {
     width: 100%;
-    height: 168px;
+    height: 164px;
 }
 
 #sobre-nosotros > p {
@@ -709,6 +708,7 @@ footer {
         grid-template-areas:
             "contenido"
             "lateral";
+        padding-bottom: var(--espacio-8);
     }
 
     .layout-eventos {
@@ -729,6 +729,7 @@ footer {
 
     #sobre-nosotros {
         grid-template-columns: minmax(0, 1fr);
+        padding-top: var(--espacio-8);
     }
 
     footer {
@@ -751,8 +752,11 @@ footer {
         font-size: 40px;
     }
 
-    .layout,
-    #sobre-nosotros {
+    .menu {
+        --menu-tam: 40px;
+    }
+
+    .layout, #sobre-nosotros {
         padding: var(--espacio-4);
         gap: var(--espacio-4);
     }
@@ -777,14 +781,6 @@ footer {
     .publicacion > img {
         width: 100%;
         margin-top: var(--espacio-2);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        transition: none !important;
     }
 }
 
