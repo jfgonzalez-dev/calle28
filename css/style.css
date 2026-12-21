@@ -176,11 +176,12 @@ p {
     grid-template-areas:
         "titulo calendario"
         "lista  calendario";
+    row-gap: 0; /* para no mandar la lista a Narnia */
     align-items: start;
 }
 
 .layout-eventos > .title { grid-area: titulo;}
-.layout-eventos > .lista-eventos { grid-area: lista; }
+.layout-eventos > #eventos { grid-area: lista; }
 .layout-eventos > #calendario    { grid-area: calendario; }
 
 /* Detalle de evento */
@@ -375,7 +376,7 @@ aside {
 #publicaciones, #eventos {
     display: flex;
     flex-direction: column;
-    gap: var(--espacio-2);
+    gap: 0;
 }
 
 .publicacion {
@@ -655,8 +656,8 @@ footer {
 }
 
 /* LISTA DE EVENTOS */
-#eventos{
-max-height: 384px;
+#eventos {
+    max-height: 384px;
     margin-inline: calc(32px * -1);
     padding: 16px 32px;
     overflow-x: hidden;
@@ -698,8 +699,13 @@ max-height: 384px;
     .layout-eventos {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas:
+            "titulo"
             "lista"
             "calendario";
+    }
+
+    .layout-eventos > #calendario {
+        margin-top: var(--espacio-4);
     }
 
     .layout-detalle {
