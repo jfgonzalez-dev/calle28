@@ -47,6 +47,7 @@
     --espacio-3: 24px;
     --espacio-4: 32px;  /* entre títulos y subtítulos       */
     --espacio-8: 64px;  /* con los bordes y entre secciones */
+    --espacio-24: 192px; /* entre secciones del index       */
 
     /* Componentes base */
     --radio-foto: 5px;
@@ -147,7 +148,6 @@ p {
 .button {
     display: inline-block;
     color: var(--color-texto);
-    text-shadow: var(--texto-sombra);
 }
 
 .button:hover, .button:focus-visible {
@@ -165,6 +165,7 @@ p {
 .layout-principal {
     grid-template-columns: minmax(0, 1fr) 320px;
     grid-template-areas: "contenido lateral";
+    padding-bottom: var(--espacio-24);
 }
 
 .layout-principal > main { grid-area: contenido; }
@@ -249,9 +250,8 @@ header {
 
 /* Menú de navegación */
 .menu {
-    /* Figma (nav-menu) usa Gabriela 64; la Tabla 2 define los botones en Averia Libre 24. */
-    --menu-fuente: var(--fuente-subtitulo);
-    --menu-tam: var(--tam-subtitulo);
+    --menu-fuente: var(--fuente-titulo);
+    --menu-tam: var(--tam-titulo);
 
     position: fixed;
     top: 0;
@@ -335,12 +335,18 @@ header {
 /* Tarjetas */
 .tarjeta {
     min-width: 0;
-    padding: var(--espacio-3);
+    padding: var(--espacio-2) var(--espacio-3) var(--espacio-3);
     overflow: hidden;
     overflow-wrap: anywhere;
     background: url("../images/azulejos-aside.png") center / 100% 100% no-repeat;
     text-align: center;
 }
+    .tarjeta > h2 {
+        margin-bottom: var(--espacio-1);
+        font-family: var(--fuente-cuerpo);
+        font-size: var(--tam-cuerpo);
+        text-align: left;
+    }
 
     .tarjeta p {
         text-align: center;
@@ -362,11 +368,19 @@ aside {
     gap: var(--espacio-4);
 }
 
-    #expresion-dia {
-        display: flex;
-        flex-direction: column;
-        min-height: 176px;
-    }
+#persona-dia {
+    display: flex;
+    flex-direction: column;
+    min-height: 349px;
+}
+
+    #persona-dia > p { margin-block: auto; }
+
+#expresion-dia {
+    display: flex;
+    flex-direction: column;
+    min-height: 179px;
+}
 
     #expresion-dia > p {
         margin-block: auto;
@@ -467,10 +481,11 @@ aside {
     grid-template-columns: 318px minmax(0, 1fr);
     gap: var(--espacio-4) var(--espacio-8);
     padding: var(--espacio-8);
+    padding-top: var(--espacio-24);
 }
 
 #sobre-nosotros > .title {
-    font-size: 128px;
+    
     margin-bottom: 0;
 }
 
